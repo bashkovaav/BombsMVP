@@ -1,4 +1,4 @@
-package com.example.BombsMVP.Model;
+package com.example.bombsmvp.Model;
 
 import java.util.Random;
 

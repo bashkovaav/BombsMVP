@@ -1,7 +1,7 @@
-package com.example.BombsMVP.View;
+package com.example.bombsmvp.View;
 
-import com.example.BombsMVP.Model.GameModel;
-import com.example.BombsMVP.Presenter.GamePresenter;
+import com.example.bombsmvp.Model.GameModel;
+import com.example.bombsmvp.Presenter.GamePresenter;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -19,8 +19,8 @@ public class JavaFXView implements GameView {
     private Button[][] buttons;
     private GameModel model;
     private GamePresenter presenter;
-    private VBox root;
-    private VBox messageOverlay;
+    private StackPane root;  // Меняем VBox на StackPane
+    private StackPane messageOverlay;  // Меняем на StackPane
     private boolean showingMessage = false;
 
     public JavaFXView(GameModel model, GamePresenter presenter) {
@@ -31,9 +31,8 @@ public class JavaFXView implements GameView {
     }
 
     private void createUI() {
-        root = new VBox(10);
-        root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #e0e0e0; -fx-padding: 20;");
+        root = new StackPane();
+        root.setStyle("-fx-background-color: #e0e0e0;");
 
         createGameGrid();
     }
@@ -90,10 +89,10 @@ public class JavaFXView implements GameView {
             btn.setText("");
             btn.setStyle("-fx-background-color: #b0b0b0; -fx-border-color: #808080; -fx-border-width: 0.5;");
         } else if (state == GameModel.FLAGGED) {
-            btn.setText("⚑");
+            btn.setText("P");
             btn.setStyle("-fx-text-fill: red; -fx-font-size: 20; -fx-background-color: #b0b0b0; -fx-border-color: #808080; -fx-border-width: 0.5;");
         } else if (state == GameModel.REVEALED_BOMB) {
-            btn.setText("💣");
+            btn.setText("B");
             btn.setStyle("-fx-background-color: #ff4444; -fx-font-size: 18; -fx-border-color: #808080; -fx-border-width: 0.5;");
         } else if (state >= 0 && state <= 8) {
             if (state == 0) {
@@ -130,7 +129,6 @@ public class JavaFXView implements GameView {
                 updateCell(x, y);
             }
         }
-        gridPane.layout();
     }
 
     private void showMessage(String title, String subtitle, Color titleColor) {
@@ -145,34 +143,29 @@ public class JavaFXView implements GameView {
         }
 
         // Создаем overlay для затемнения
-        messageOverlay = new VBox();
-        messageOverlay.setAlignment(Pos.CENTER);
+        messageOverlay = new StackPane();
         messageOverlay.setStyle("-fx-background-color: rgba(0,0,0,0.75);");
-        messageOverlay.setPrefSize(
-                model.getGridWidth() * CELL_SIZE,
-                model.getGridHeight() * CELL_SIZE
-        );
 
         // Создаем красивую карточку сообщения
-        VBox messageCard = new VBox(20);
+        VBox messageCard = new VBox(15);
         messageCard.setAlignment(Pos.CENTER);
         messageCard.setStyle(
                 "-fx-background-color: white; " +
-                        "-fx-padding: 30 50 30 50; " +
-                        "-fx-background-radius: 20; " +
+                        "-fx-padding: 25 40 25 40; " +
+                        "-fx-background-radius: 15; " +
                         "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 20, 0, 0, 10);"
         );
-        messageCard.setMaxWidth(400);
+        messageCard.setMaxWidth(350);
 
         // Заголовок
         Label titleLabel = new Label(title);
-        titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 28));
+        titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 22));
         titleLabel.setTextFill(titleColor);
         titleLabel.setAlignment(Pos.CENTER);
 
         // Подзаголовок
         Label subtitleLabel = new Label(subtitle);
-        subtitleLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 18));
+        subtitleLabel.setFont(Font.font("Arial", FontWeight.NORMAL, 16));
         subtitleLabel.setTextFill(Color.GRAY);
         subtitleLabel.setAlignment(Pos.CENTER);
 
@@ -183,8 +176,8 @@ public class JavaFXView implements GameView {
                         "-fx-text-fill: white; " +
                         "-fx-font-size: 14; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-padding: 8 20 8 20; " +
-                        "-fx-background-radius: 25; " +
+                        "-fx-padding: 8 25 8 25; " +
+                        "-fx-background-radius: 20; " +
                         "-fx-cursor: hand;"
         );
         exitButton.setOnMouseClicked(e -> System.exit(0));
@@ -193,8 +186,8 @@ public class JavaFXView implements GameView {
                         "-fx-text-fill: white; " +
                         "-fx-font-size: 14; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-padding: 8 20 8 20; " +
-                        "-fx-background-radius: 25; " +
+                        "-fx-padding: 8 25 8 25; " +
+                        "-fx-background-radius: 20; " +
                         "-fx-cursor: hand;"
         ));
         exitButton.setOnMouseExited(e -> exitButton.setStyle(
@@ -202,15 +195,15 @@ public class JavaFXView implements GameView {
                         "-fx-text-fill: white; " +
                         "-fx-font-size: 14; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-padding: 8 20 8 20; " +
-                        "-fx-background-radius: 25; " +
+                        "-fx-padding: 8 25 8 25; " +
+                        "-fx-background-radius: 20; " +
                         "-fx-cursor: hand;"
         ));
 
         messageCard.getChildren().addAll(titleLabel, subtitleLabel, exitButton);
         messageOverlay.getChildren().add(messageCard);
 
-        // Добавляем overlay в корневой контейнер
+        // Добавляем overlay поверх gridPane
         root.getChildren().add(messageOverlay);
 
         // Анимация появления
@@ -243,7 +236,7 @@ public class JavaFXView implements GameView {
         this.presenter = presenter;
     }
 
-    public VBox getRoot() {
+    public StackPane getRoot() {
         return root;
     }
 }

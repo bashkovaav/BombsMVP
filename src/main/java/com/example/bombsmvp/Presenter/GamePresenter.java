@@ -1,7 +1,7 @@
-package com.example.BombsMVP.Presenter;
+package com.example.bombsmvp.Presenter;
 
-import com.example.BombsMVP.View.GameView;
-import com.example.BombsMVP.Model.GameModel;
+import com.example.bombsmvp.View.GameView;
+import com.example.bombsmvp.Model.GameModel;
 
 public class GamePresenter {
     private GameModel model;

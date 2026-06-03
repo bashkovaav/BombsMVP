@@ -1,6 +1,6 @@
-package com.example.BombsMVP.View;
+package com.example.bombsmvp.View;
 
-import com.example.BombsMVP.Presenter.GamePresenter;
+import com.example.bombsmvp.Presenter.GamePresenter;
 
 public interface GameView {
     void drawBoard();
